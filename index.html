@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7be3a4">
+  <title>Mithirion</title>
+  <link rel="preload" as="image" href="assets/green.jpeg">
+  <link rel="preload" as="image" href="assets/red.jpeg">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body { overflow: hidden; background: var(--background); }
+    button {
+      width: 100vw;
+      height: 100svh;
+      padding: clamp(24px, 5vh, 56px) clamp(12px, 3vw, 32px);
+      border: 0;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      cursor: pointer;
+    }
+    button:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
+    img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <button id="poster" type="button" aria-label="Cambiar diseño">
+    <img id="image" alt="Mithirion, un universo mítico, creativo y distante">
+  </button>
+  <script>
+    const designs = [
+      { image: "assets/green.jpeg", color: "#7be3a4" },
+      { image: "assets/red.jpeg", color: "#ff2918" }
+    ];
+    const poster = document.querySelector("#poster");
+    const image = document.querySelector("#image");
+    const theme = document.querySelector('meta[name="theme-color"]');
+    let current = Math.floor(Math.random() * designs.length);
+
+    function render() {
+      const design = designs[current];
+      image.src = design.image;
+      document.body.style.setProperty("--background", design.color);
+      theme.content = design.color;
+    }
+
+    function toggle() {
+      current = (current + 1) % designs.length;
+      render();
+    }
+
+    poster.addEventListener("click", toggle);
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Tab") return;
+      event.preventDefault();
+      toggle();
+    });
+    render();
+  </script>
+</body>
+</html>
